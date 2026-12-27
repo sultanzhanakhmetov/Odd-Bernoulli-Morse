@@ -194,7 +194,7 @@ The workflow runs on pushes, pull requests and manual dispatch.
 It compiles every project module with warnings treated as errors and checks
 the axiom reports for mainGoal_proved, odd_bernoulli_morse and
 bernoulli_morse_explicit. The expected output is pinned to Lean 4.24.0.
-Only the local compilation was tested before packaging.
+The bundled audit records the local check. See the Actions tab for CI results.
 
 The bundled audit.log is from a clean rebuild of the project sources
 extracted from MorseLean-v1.0.zip, with the previously installed Lean
