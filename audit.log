@@ -1,0 +1,251 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Basic
+Checking Identities
+Checking Translation
+Checking Dyadic
+Checking Cubic
+Checking Expansion
+Checking Congruences
+Checking Model
+Checking Edge
+Checking Integral
+Checking Partition
+Checking Simplicity
+Checking Reciprocal
+Checking Counts
+Checking Values
+Checking Relative
+Checking Peaks
+Checking Distances
+Checking Separation
+Checking IntegralJets
+Checking JetBounds
+Checking Plateau
+Checking ClosePair
+Checking FarPair
+Checking ResidueValues
+Checking SecondDigit
+Checking FrobeniusPeriod
+Checking Recovery
+Checking ModFourJets
+Checking Value17
+Checking Assembly
+Checking FourMorse
+Checking QuadraticTrace
+Checking MeanJets
+Checking MeanFormula
+Checking LocalMean
+Checking CompareMeans
+Checking Tower
+Checking Saturated
+Checking Centers
+Checking CenterCore
+Checking Horner
+Checking PairCore
+Checking LocalDigits
+Checking LemmaThree
+Checking SplitDigit
+Checking PairValues
+Checking SquareCompare
+Checking Packets
+Checking Conclusion
+def OddBernoulli.MainGoal : Prop :=
+∀ (m : ℕ), 3 ≤ m → Odd m → OddBernoulli.Morse (OddBernoulli.B m)
+def OddBernoulli.Morse : Polynomial ℂ → Prop :=
+fun P =>
+  (∀ (z : ℂ),
+      Polynomial.eval z (Polynomial.derivative P) = 0 →
+        Polynomial.eval z (Polynomial.derivative (Polynomial.derivative P)) ≠ 0) ∧
+    Set.InjOn (fun z => Polynomial.eval z P) {z | Polynomial.eval z (Polynomial.derivative P) = 0}
+'OddBernoulli.reduce_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.morse_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.duplication' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.translate_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.choose_v2_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.choose_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.choose_succ_v2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.dyadic_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.model_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Scale.poly_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Scale.poly_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Scale.poly_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Scale.poly_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Scale.no_integral_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.critical_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.remaining_goal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.B_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.cluster_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.cluster_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.cluster_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.each_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.outside_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddBernoulli.critical_simple (m : ℕ) (hm : 3 ≤ m) (ho : Odd m) (α : ℂ)
+  (h : Polynomial.eval α (Polynomial.derivative (OddBernoulli.B m)) = 0) :
+  Polynomial.eval α (Polynomial.derivative (Polynomial.derivative (OddBernoulli.B m))) ≠ 0
+OddBernoulli.remaining_goal :
+  OddBernoulli.MainGoal ↔
+    ∀ (n : ℕ),
+      2 ≤ n →
+        Even n →
+          Set.InjOn (fun z => Polynomial.eval z (OddBernoulli.B (n + 1))) {z | Polynomial.eval z (OddBernoulli.B n) = 0}
+OddBernoulli.partition {A : ValuationSubring ℂ} {α : ℂ} (hA : ¬IsUnit 2) (a w : ℕ) (hw : Odd w) (ha : 0 < a)
+  (hf : Polynomial.eval α (OddBernoulli.B (2 ^ a * w)) = 0) :
+  1 < A.valuation α ∧ A.valuation α⁻¹ ^ 2 ^ a = A.valuation 2 ∨
+    A.valuation α = 1 ∧ ∃ x η, A.subtype x = α ∧ η ^ w = 1 ∧ η ≠ 1 ∧ (IsLocalRing.residue ↥A) x = 1 / (η - 1)
+OddBernoulli.each_class {A : ValuationSubring ℂ} {a w : ℕ} (hA : ¬IsUnit 2) (hw : Odd w) (ha : 0 < a)
+  (η : IsLocalRing.ResidueField ↥A) (hη : η ^ w = 1) :
+  Multiset.count (η - 1) (Multiset.map (OddBernoulli.cluster A) (OddBernoulli.B (2 ^ a * w)).roots) = 2 ^ a
+'OddBernoulli.lemma4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.P_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.P_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.P_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.rel_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.taylor_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.h_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.g_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.proposition6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.outside_G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.outside_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddBernoulli.lemma4 {A : ValuationSubring ℂ} {a : ℕ} {y : ℂ} (hA : ¬IsUnit 2)
+  (hy : A.valuation y ^ 2 ^ a = A.valuation 2) (b k : ℕ) (hk : Odd k) :
+  (b < a → A.valuation (OddBernoulli.P (2 ^ b * k) y) = A.valuation y ^ 2 ^ b) ∧
+    (a ≤ b → A.valuation (OddBernoulli.P (2 ^ b * k) y) ≤ A.valuation 2) ∧
+      (a < b → A.valuation (OddBernoulli.P (2 ^ b * k) y) = A.valuation 2)
+OddBernoulli.P_multiple {A : ValuationSubring ℂ} {a : ℕ} {y : ℂ} (hA : ¬IsUnit 2)
+  (hy : A.valuation y ^ 2 ^ a = A.valuation 2) {m : ℕ} (hd : 2 ^ a ∣ m) :
+  A.valuation (OddBernoulli.P m y) ≤ A.valuation 2 ∧
+    (2 ^ (a + 1) ∣ m → A.valuation (OddBernoulli.P m y) = A.valuation 2)
+OddBernoulli.lemma5 {A : ValuationSubring ℂ} {a w : ℕ} {α β : ℂ} (hA : ¬IsUnit 2) (hw : Odd w) (hx : α ∉ A) (hy : β ∉ A)
+  (hne : α ≠ β) (hf : Polynomial.eval α (OddBernoulli.B (2 ^ a * w)) = 0)
+  (hg : Polynomial.eval β (OddBernoulli.B (2 ^ a * w)) = 0) :
+  ∃ i < a, (A.valuation α⁻¹ * A.valuation ((β - α) / α)) ^ 2 ^ i = A.valuation 2
+OddBernoulli.proposition6 {A : ValuationSubring ℂ} {a w : ℕ} {α β : ℂ} (hA : ¬IsUnit 2) (hw : Odd w) (ha : 0 < a)
+  (hx : α ∉ A) (hy : β ∉ A) (hne : α ≠ β) (hf : Polynomial.eval α (OddBernoulli.B (2 ^ a * w)) = 0)
+  (hg : Polynomial.eval β (OddBernoulli.B (2 ^ a * w)) = 0) :
+  2 * Polynomial.eval α (OddBernoulli.B (2 ^ a * w + 1)) ≠ 2 * Polynomial.eval β (OddBernoulli.B (2 ^ a * w + 1))
+OddBernoulli.outside_G {A : ValuationSubring ℂ} {a w : ℕ} {α : ℂ} (hA : ¬IsUnit 2) (hw : Odd w) (ha : 0 < a)
+  (hx : α ∉ A) (hf : Polynomial.eval α (OddBernoulli.B (2 ^ a * w)) = 0) :
+  A.valuation 2 ^ w * A.valuation (2 * Polynomial.eval α (OddBernoulli.B (2 ^ a * w + 1))) = 1
+OddBernoulli.outside_injOn {A : ValuationSubring ℂ} (hA : ¬IsUnit 2) (n : ℕ) (hn : 2 ≤ n) (he : Even n) :
+  Set.InjOn (fun z => Polynomial.eval z (OddBernoulli.B (n + 1))) {z | Polynomial.eval z (OddBernoulli.B n) = 0 ∧ z ∉ A}
+'OddBernoulli.Jets.lemma7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Jets.lemma7_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Jets.pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Jets.plateau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Jets.close_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Jets.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Jets.far_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Jets.proposition8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Jets.value16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Jets.different_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddBernoulli.Jets.lemma7 {A : ValuationSubring ℂ} {a w i : ℕ} (hA : ¬IsUnit 2) (x : ↥A)
+  (hx : OddBernoulli.Jets.Class x (2 ^ a * w)) (hw : Odd w) (hi : 1 ≤ i) (hl : i ≤ a) :
+  A.valuation (OddBernoulli.Jets.Cj (A.subtype x) (2 ^ a * w) (2 ^ i)) = A.valuation 2 ^ (a - i) ∧
+    A.valuation
+        (OddBernoulli.Jets.Cj (A.subtype x) (2 ^ a * w + 1) (2 ^ i) -
+          OddBernoulli.Jets.R (A.subtype x) (2 ^ i) * OddBernoulli.Jets.Cj (A.subtype x) (2 ^ a * w) (2 ^ i)) <
+      A.valuation 2 ^ (a - i)
+OddBernoulli.Jets.lemma7_residue {A : ValuationSubring ℂ} {a w i : ℕ} (hA : ¬IsUnit 2) (x : ↥A)
+  (hx : OddBernoulli.Jets.Class x (2 ^ a * w)) (hw : Odd w) (hi : 1 ≤ i) (hl : i ≤ a) :
+  ∃ q,
+    A.subtype q =
+        OddBernoulli.Jets.Cj (A.subtype x) (2 ^ a * w + 1) (2 ^ i) /
+          OddBernoulli.Jets.Cj (A.subtype x) (2 ^ a * w) (2 ^ i) ∧
+      (IsLocalRing.residue ↥A) q = (IsLocalRing.residue ↥A) x + ((IsLocalRing.residue ↥A) x + 1) ^ 2 ^ i
+OddBernoulli.Jets.proposition8 {A : ValuationSubring ℂ} {a w : ℕ} (hA : ¬IsUnit 2) (hw : Odd w) (ha : 0 < a) (x y : ↥A)
+  (he : (IsLocalRing.residue ↥A) x = (IsLocalRing.residue ↥A) y) (hne : x ≠ y)
+  (hf : Polynomial.eval (A.subtype x) (OddBernoulli.B (2 ^ a * w)) = 0)
+  (hg : Polynomial.eval (A.subtype y) (OddBernoulli.B (2 ^ a * w)) = 0) :
+  Polynomial.eval (A.subtype x) (OddBernoulli.B (2 ^ a * w + 1)) ≠
+    Polynomial.eval (A.subtype y) (OddBernoulli.B (2 ^ a * w + 1))
+OddBernoulli.Jets.value16 {A : ValuationSubring ℂ} {n : ℕ} (hA : ¬IsUnit 2) (hn : 0 < n) (he : Even n) (x : ↥A)
+  (hf : Polynomial.eval (A.subtype x) (OddBernoulli.B n) = 0) :
+  ∃ v,
+    A.subtype v = 2 * Polynomial.eval (A.subtype x) (OddBernoulli.B (n + 1)) ∧
+      (IsLocalRing.residue ↥A) v = (IsLocalRing.residue ↥A) x ^ n
+OddBernoulli.Jets.different_powers {A : ValuationSubring ℂ} {n : ℕ} (hA : ¬IsUnit 2) (hn : 0 < n) (he : Even n)
+  (x y : ↥A) (hf : Polynomial.eval (A.subtype x) (OddBernoulli.B n) = 0)
+  (hg : Polynomial.eval (A.subtype y) (OddBernoulli.B n) = 0)
+  (hne : (IsLocalRing.residue ↥A) x ^ n ≠ (IsLocalRing.residue ↥A) y ^ n) :
+  Polynomial.eval (A.subtype x) (OddBernoulli.B (n + 1)) ≠ Polynomial.eval (A.subtype y) (OddBernoulli.B (n + 1))
+'OddBernoulli.Digit.detect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.Data.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.modfour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.value17_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.value17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.recovery_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.morse_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.morse_four_mul_add_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.quadratic_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.trace_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.trace_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.jet_two_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.mean_of_local_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddBernoulli.Digit.value17 {A : ValuationSubring ℂ} {a w k : ℕ} (hA : ¬IsUnit 2) (x : ↥A) (ha : 2 ≤ a) (hw : Odd w)
+  (hp : ∀ (η : IsLocalRing.ResidueField ↥A), η ^ w = 1 → η ^ 2 ^ (k + 1) = η)
+  (hf : Polynomial.eval (A.subtype x) (OddBernoulli.B (2 ^ a * w)) = 0) :
+  ∃ v,
+    A.subtype v = 2 * Polynomial.eval (A.subtype x) (OddBernoulli.B (2 ^ a * w + 1)) ∧
+      IsUnit ((OddBernoulli.Digit.proj A) v) ∧
+        ∃ u,
+          (OddBernoulli.Digit.red A) u = (IsLocalRing.residue ↥A) x ^ (2 ^ a * w) ∧
+            u ^ 2 ^ (k + 1) = u ∧ (OddBernoulli.Digit.proj A) v = u * (1 + 2 * (OddBernoulli.Digit.proj A) x ^ 2 ^ a)
+OddBernoulli.Digit.recovery_four {A : ValuationSubring ℂ} {a w : ℕ} (hA : ¬IsUnit 2) (ha : 2 ≤ a) (hw : Odd w) :
+  OddBernoulli.Digit.Recovery A (2 ^ a * w)
+OddBernoulli.Digit.morse_four_mul_add_one (k : ℕ) (hk : 0 < k) : OddBernoulli.Morse (OddBernoulli.B (4 * k + 1))
+OddBernoulli.Digit.quadratic_reduction {A : ValuationSubring ℂ} (hA : ¬IsUnit 2) :
+  OddBernoulli.MainGoal ↔ ∀ (w : ℕ), Odd w → 1 < w → OddBernoulli.Digit.Recovery A (2 * w)
+OddBernoulli.Digit.mean_of_local_data {A : ValuationSubring ℂ} {w : ℕ} (c : OddBernoulli.Scale ↥A)
+  (hc : ∀ (j : ℕ), A.subtype (c.c j) = ↑(OddBernoulli.d j)) (x u v s p : ↥A) (hw : Odd w)
+  (hx : x ^ (2 * w) = (x + 1) ^ (2 * w)) (hs : u + v = 2 * s) (hp : u * v = 2 * p) (hs' : 2 ∣ s - (x * (x + 1) + 1))
+  (hp' : 2 ∣ p - ((x * (x + 1)) ^ 2 + x * (x + 1) + 1))
+  (h10 : 4 ∣ c.F x 1 (2 * w) - 2 * p * OddBernoulli.Digit.jet c x (2 * w) 2) :
+  ∃ m,
+    2 * A.subtype m =
+        2 * Polynomial.eval (A.subtype (x + u)) (OddBernoulli.B (2 * w + 1)) +
+          2 * Polynomial.eval (A.subtype (x + v)) (OddBernoulli.B (2 * w + 1)) ∧
+      4 ∣ m - x ^ (2 * w) * (1 + 2 * x)
+'OddBernoulli.Digit.compare_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddBernoulli.Digit.compare_means {w : ℕ} {A : ValuationSubring ℂ} (hA : ¬IsUnit 2) (x y m : ↥A) (hw : Odd w)
+  (hx : x ^ (2 * w) = (x + 1) ^ (2 * w)) (hy : y ^ (2 * w) = (y + 1) ^ (2 * w)) (hm : 4 ∣ m - x ^ (2 * w) * (1 + 2 * x))
+  (hn : 4 ∣ m - y ^ (2 * w) * (1 + 2 * y)) : (IsLocalRing.residue ↥A) x = (IsLocalRing.residue ↥A) y
+'OddBernoulli.Tower.sat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Quad.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Quad.companion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Quad.coeff_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Quad.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Quad.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Quad.Pair.force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Quad.split_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Digit.compare_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Quad.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Quad.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.Quad.recovery_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+OddBernoulli.Quad.lemma3 {A : ValuationSubring ℂ} {w k : ℕ} {x u v : ↥A} {c : OddBernoulli.Scale ↥A} (hA : ¬IsUnit 2)
+  (hc : ∀ (j : ℕ), A.subtype (c.c j) = ↑(OddBernoulli.d j)) (hw : Odd w) (hn : 1 < w)
+  (hm : x ∈ OddBernoulli.Tower.core (↥A) k) (hx : x ^ (2 * w) = (x + 1) ^ (2 * w)) (hu : (IsLocalRing.residue ↥A) u = 0)
+  (hv : (IsLocalRing.residue ↥A) v = 0) (hne : u ≠ v) (ha : c.F (x + u) 1 (2 * w) = 0)
+  (hb : c.F (x + v) 1 (2 * w) = 0) :
+  ∃ s ∈ OddBernoulli.Tower.core (↥A) k,
+    ∃ p ∈ OddBernoulli.Tower.core (↥A) k,
+      u + v = 2 * s ∧
+        u * v = 2 * p ∧
+          2 ∣ s - (x * (x + 1) + 1) ∧
+            2 ∣ p - ((x * (x + 1)) ^ 2 + x * (x + 1) + 1) ∧
+              4 ∣ c.F x 1 (2 * w) - 2 * p * OddBernoulli.Digit.jet c x (2 * w) 2
+OddBernoulli.Quad.recovery_quadratic {A : ValuationSubring ℂ} {w : ℕ} (hA : ¬IsUnit 2) (hw : Odd w) (hn : 1 < w) :
+  OddBernoulli.Digit.Recovery A (2 * w)
+OddBernoulli.mainGoal_proved : OddBernoulli.MainGoal
+OddBernoulli.odd_bernoulli_morse (m : ℕ) (hm : 3 ≤ m) (ho : Odd m) : OddBernoulli.Morse (OddBernoulli.B m)
+'OddBernoulli.mainGoal_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OddBernoulli.odd_bernoulli_morse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'bernoulli_morse_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
